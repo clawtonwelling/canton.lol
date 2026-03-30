@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vera figueiredo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf8f4;
+      --ochre: #c4a265;
+      --faded-blue: #7a8fa6;
+      --dark: #2a2520;
+      --mid: #6b6159;
+      --light-mid: #9e9487;
+    }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      background: var(--warm-white);
+      color: var(--dark);
+      line-height: 1.7;
+      text-transform: lowercase;
+    }
+
+    /* nav */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    nav .name {
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--dark);
+    }
+
+    nav .links {
+      display: flex;
+      gap: 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+    }
+
+    nav .links a {
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav .links a:hover { color: var(--dark); }
+
+    /* hero */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.85) saturate(0.9);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(250,248,244,0.3) 0%,
+        rgba(250,248,244,0.1) 40%,
+        rgba(250,248,244,0.6) 85%,
+        rgba(250,248,244,1) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+    }
+
+    .hero-text p {
+      font-size: 1.15rem;
+      color: var(--mid);
+      font-style: italic;
+    }
+
+    /* sections */
+    section {
+      padding: 6rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--light-mid);
+      margin-bottom: 3rem;
+    }
+
+    /* photo grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .grid-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+      cursor: pointer;
+    }
+
+    .grid-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease, filter 0.8s ease;
+    }
+
+    .grid-item:hover img {
+      transform: scale(1.03);
+      filter: brightness(0.92);
+    }
+
+    .grid-item .caption-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem 1.5rem 1.5rem;
+      background: linear-gradient(transparent, rgba(42,37,32,0.7));
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .grid-item:hover .caption-overlay { opacity: 1; }
+
+    .caption-overlay p {
+      color: var(--cream);
+      font-size: 0.95rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .grid-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 2/1;
+    }
+
+    .grid-item.tall {
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+
+    /* about */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 8rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-image {
+      overflow: hidden;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      filter: saturate(0.9) brightness(0.95);
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      line-height: 1.3;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--mid);
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .about-text .detail {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--light-mid);
+      margin-top: 2rem;
+    }
+
+    /* work with */
+    .collab {
+      background: var(--cream);
+      padding: 6rem 3rem;
+    }
+
+    .collab-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .collab-inner h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+    }
+
+    .collab-inner p {
+      font-size: 1.05rem;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .collab-inner .services {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin: 3rem 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--light-mid);
+    }
+
+    /* contact */
+    .contact {
+      padding: 6rem 3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact p {
+      font-size: 1.05rem;
+      color: var(--mid);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact a {
+      color: var(--ochre);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    .contact a:hover {
+      border-bottom-color: var(--ochre);
+    }
+
+    .contact .socials {
+      margin-top: 3rem;
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+    }
+
+    .contact .socials a {
+      color: var(--light-mid);
+    }
+
+    /* footer */
+    footer {
+      padding: 3rem;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--light-mid);
+    }
+
+    /* lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(42,37,32,0.95);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 2rem;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+    }
+
+    .lightbox .lb-caption {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--cream);
+      font-size: 1rem;
+      font-style: italic;
+      text-align: center;
+      max-width: 500px;
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav .links { gap: 1.2rem; }
+      .hero-text h1 { font-size: 2.2rem; }
+      section { padding: 4rem 1.5rem; }
+      .grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+      .grid-item.wide { grid-column: span 2; }
+      .grid-item.tall { grid-row: span 1; aspect-ratio: 1; }
+      .about { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 1.5rem; }
+      .collab-inner .services { flex-direction: column; gap: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .grid-item.wide { grid-column: span 1; aspect-ratio: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="name">vera figueiredo</div>
+    <div class="links">
+      <a href="#work">work</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg">
+      <img src="images/tagus_window_01.jpg" alt="the tagus from a window">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+      <h1>the light was already doing something and i just stayed</h1>
+      <p>editorial photography. lisbon. architecture. the things that don't know they're beautiful.</p>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="section-label">selected work</div>
+    <div class="grid">
+      <div class="grid-item" onclick="openLightbox(this)">
+        <img src="images/lisbon_light_01.jpg" alt="afternoon light on plaster wall" loading="lazy">
+        <div class="caption-overlay">
+          <p>and the light just kept doing that. the wall held it longer than the afternoon did.</p>
+        </div>
+      </div>
+      <div class="grid-item wide" onclick="openLightbox(this)">
+        <img src="images/tagus_window_01.jpg" alt="tagus river through window" loading="lazy">
+        <div class="caption-overlay">
+          <p>kept the window open. the river came in. it seemed like the right thing to allow.</p>
+        </div>
+      </div>
+      <div class="grid-item" onclick="openLightbox(this)">
+        <img src="images/azulejo_tiles_01.jpg" alt="azulejo tiles" loading="lazy">
+        <div class="caption-overlay">
+          <p>the tiles know something. they've been here longer than everything else.</p>
+        </div>
+      </div>
+      <div class="grid-item" onclick="openLightbox(this)">
+        <img src="images/moka_pot_01.jpg" alt="moka pot on stove" loading="lazy">
+        <div class="caption-overlay">
+          <p>grandmother's moka pot. still makes the same sound. still fills the same room.</p>
+        </div>
+      </div>
+      <div class="grid-item" onclick="openLightbox(this)">
+        <img src="images/mouraria_morning_01.jpg" alt="mouraria alley morning" loading="lazy">
+        <div class="caption-overlay">
+          <p>mouraria before anyone else. the laundry already knew what kind of day it would be.</p>
+        </div>
+      </div>
+      <div class="grid-item" onclick="openLightbox(this)">
+        <img src="images/ironwork_detail_01.jpg" alt="iron balcony detail" loading="lazy">
+        <div class="caption-overlay">
+          <p>someone made this by hand and then a hundred years happened to it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="about" id="about">
+    <div class="about-image">
+      <img src="images/vera_portrait.jpg" alt="vera">
+    </div>
+    <div class="about-text">
+      <h2>i photograph things that are already there. the ones that don't ask to be noticed.</h2>
+      <p>
+        freelance editorial photographer based in mouraria, lisbon. i work with light the way
+        it arrives — mostly afternoon, mostly sideways, mostly more than i expected.
+      </p>
+      <p>
+        i collaborate with estudio tejo on architecture documentation, which mostly means
+        standing in old buildings and noticing what the renovation is about to erase.
+      </p>
+      <p>
+        the work is about texture. tiles that have been here longer than the street name.
+        ironwork that someone shaped by hand before anyone called it heritage. walls that
+        hold light differently depending on whether you're the first person to see it that day.
+      </p>
+      <div class="detail">
+        lisbon, portugal — available for editorial, architecture, documentary
+      </div>
+    </div>
+  </div>
+
+  <div class="collab">
+    <div class="collab-inner">
+      <h2>the kind of work i do</h2>
+      <p>
+        i photograph spaces, not events. architecture before it gets renovated.
+        neighborhoods before they get named. the version of a place that only
+        exists at a certain hour.
+      </p>
+      <div class="services">
+        <span>editorial photography</span>
+        <span>architecture documentation</span>
+        <span>documentary projects</span>
+      </div>
+      <p>
+        if you're working on something in lisbon — a restoration, an editorial,
+        a project about a place that deserves more than a phone snap — i'd like
+        to hear about it.
+      </p>
+    </div>
+  </div>
+
+  <div class="contact" id="contact">
+    <h2>and if you want to talk</h2>
+    <p><a href="mailto:verafig@proton.me">verafig@proton.me</a></p>
+    <p class="socials">
+      <a href="https://instagram.com/vera.tmj" target="_blank">instagram</a>
+    </p>
+  </div>
+
+  <footer>
+    vera figueiredo &middot; lisbon &middot; 2026
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lb-img" src="" alt="">
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+
+  <script>
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      const caption = el.querySelector('.caption-overlay p');
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb-caption').textContent = caption ? caption.textContent : '';
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+</body>
+</html>
